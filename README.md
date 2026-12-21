@@ -2,6 +2,8 @@
 
 海洋学术风个人简历网站，使用原生 HTML、CSS 和 JavaScript 完成，不依赖框架、CDN 或外部字体。适用于课程作业展示，也可以直接部署到 GitHub Pages。
 
+**在线访问：** <https://hahe07.github.io/resume/>
+
 ## 预览
 
 直接双击 `index.html` 即可打开；也可以在当前目录启动本地服务器：
