@@ -4,6 +4,11 @@
 
 **在线访问：** <https://hahe07.github.io/resume/>
 
+## 相关项目
+
+- [Agent Workbench · 智能体工作台](https://hahe07.github.io/agent-workbench/)
+- [深海贪吃蛇 · Deep Sea Snake](https://hahe07.github.io/ocean-snake/)
+
 ## 预览
 
 直接双击 `index.html` 即可打开；也可以在当前目录启动本地服务器：
