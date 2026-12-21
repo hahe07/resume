@@ -22,6 +22,11 @@
       "'": "&#39;"
     }[char]));
 
+  const safeUrl = (value) => {
+    const url = String(value == null ? "" : value).trim();
+    return /^https?:\/\//i.test(url) ? url : "";
+  };
+
   const isPlaceholder = (value) => {
     const text = String(value == null ? "" : value).trim();
     return !text || /待填写|你的姓名|YOUR NAME/i.test(text);
@@ -98,7 +103,45 @@
     `).join("");
   }
 
-  function projectMockMarkup() {
+  function projectVisualMarkup(visual) {
+    if (visual === "agent") {
+      return `
+        <div class="agent-mock" aria-hidden="true">
+          <div class="agent-mock__bar"><span></span><span></span><span></span><b>AGENT WORKBENCH</b></div>
+          <div class="agent-mock__user">帮我规划一周的 Java 学习计划</div>
+          <div class="agent-mock__step">
+            <span>01</span>
+            <div><small>PLAN</small><p>解析目标 · 生成计划 · 整理输出</p></div>
+          </div>
+          <div class="agent-mock__step">
+            <span>02</span>
+            <div><small>TOOL · make_schedule</small><p>7 天学习计划已生成</p></div>
+          </div>
+          <div class="agent-mock__answer"><small>ANSWER</small>已生成 7 天 Java 学习计划…</div>
+          <div class="agent-mock__tags"><span>Plan</span><span>Tool Call</span><span>Trace</span></div>
+        </div>
+      `;
+    }
+
+    if (visual === "snake") {
+      return `
+        <div class="snake-mock" aria-hidden="true">
+          <div class="snake-mock__hud"><span>SCORE <b>12</b></span><span>LEVEL <b>3</b></span></div>
+          <div class="snake-mock__board">
+            <span class="snake-mock__bubble" style="--x:1;--y:2"></span>
+            <span class="snake-mock__bubble" style="--x:7;--y:8"></span>
+            <span class="snake-mock__bubble" style="--x:8;--y:4"></span>
+            <span class="snake-mock__seg" style="--x:3;--y:5"></span>
+            <span class="snake-mock__seg" style="--x:4;--y:5"></span>
+            <span class="snake-mock__seg" style="--x:5;--y:5"></span>
+            <span class="snake-mock__seg snake-mock__seg--head" style="--x:6;--y:5"></span>
+            <span class="snake-mock__food" style="--x:8;--y:2"></span>
+          </div>
+          <div class="snake-mock__footer">DEEP SEA SNAKE</div>
+        </div>
+      `;
+    }
+
     return `
       <div class="project-mock" aria-hidden="true">
         <div class="project-mock__bar">
@@ -128,11 +171,14 @@
     const list = $("#projectList");
     if (!list) return;
 
-    list.innerHTML = (profile.projects || []).map((project) => `
+    list.innerHTML = (profile.projects || []).map((project) => {
+      const link = safeUrl(project.link);
+      const repo = safeUrl(project.repo);
+      return `
       <article class="project-card reveal">
         <div class="project-card__visual">
           <span class="project-card__number" aria-hidden="true">${escapeHTML(project.number || "01")}</span>
-          ${projectMockMarkup()}
+          ${projectVisualMarkup(project.visual)}
         </div>
         <div class="project-card__content">
           <div class="tag-row">
@@ -145,13 +191,22 @@
           <ul class="project-points">
             ${(project.responsibilities || []).map((item) => `<li>${escapeHTML(item)}</li>`).join("")}
           </ul>
-          <button class="link-btn" type="button" data-open-project="${escapeHTML(project.id || "")}">
-            查看项目详情
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </button>
+          <div class="project-links">
+            <button class="link-btn" type="button" data-open-project="${escapeHTML(project.id || "")}">
+              查看项目详情
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+            ${link ? `<a class="link-btn link-btn--accent" href="${escapeHTML(link)}" target="_blank" rel="noopener">在线体验
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M21 3l-9 9M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>
+            </a>` : ""}
+            ${repo ? `<a class="link-btn" href="${escapeHTML(repo)}" target="_blank" rel="noopener">查看源码
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg>
+            </a>` : ""}
+          </div>
         </div>
       </article>
-    `).join("");
+    `;
+    }).join("");
   }
 
   function renderCampus() {
@@ -540,6 +595,7 @@
     const meta = $("#modalMeta");
     const points = $("#modalPoints");
     const note = $("#modalNote");
+    const modalLinks = $("#modalLinks");
     let lastFocused = null;
     let closeTimer = null;
 
@@ -557,6 +613,17 @@
       points.innerHTML = (project.responsibilities || [])
         .map((item) => `<li>${escapeHTML(item)}</li>`)
         .join("");
+
+      const link = safeUrl(project.link);
+      const repo = safeUrl(project.repo);
+      if (modalLinks) {
+        modalLinks.innerHTML = [
+          link ? `<a class="btn btn--primary" href="${escapeHTML(link)}" target="_blank" rel="noopener">在线体验</a>` : "",
+          repo ? `<a class="btn btn--ghost" href="${escapeHTML(repo)}" target="_blank" rel="noopener">查看源码</a>` : ""
+        ].join("");
+        modalLinks.hidden = !link && !repo;
+      }
+
       note.textContent = project.note || "";
       note.hidden = !project.note;
 
