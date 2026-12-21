@@ -87,6 +87,55 @@ window.PROFILE = {
         "协助完成资料整理、页面内容组织与功能测试",
         "在团队协作中承担部分开发与文档整理工作"
       ],
+      "note": "",
+      "visual": "hanhai"
+    },
+    {
+      "id": "agent-workbench",
+      "number": "02",
+      "title": "Agent Workbench · 智能体工作台",
+      "type": "个人项目",
+      "role": "独立开发",
+      "visual": "agent",
+      "summary": "面向校园学习场景的智能体工作台，把任务规划、工具调用、执行轨迹和结果展示放在同一个界面中；默认使用本地规则 Agent，也可配置 OpenAI 兼容 API 接入真实模型。",
+      "tags": [
+        "Agent 工作流",
+        "工具调用",
+        "原生 JavaScript",
+        "OpenAI API"
+      ],
+      "responsibilities": [
+        "设计并实现“任务规划 → 工具调用 → 观察反馈 → 最终回答”的 Agent 循环",
+        "实现计算器、知识检索、学习计划、文本摘要四个本地工具",
+        "提供本地演示模式，并支持配置 OpenAI 兼容 API 接入真实模型",
+        "使用原生 JavaScript 完成响应式界面、执行轨迹与运行记录"
+      ],
+      "link": "https://hahe07.github.io/agent-workbench/",
+      "repo": "https://github.com/hahe07/agent-workbench",
+      "note": ""
+    },
+    {
+      "id": "ocean-snake",
+      "number": "03",
+      "title": "深海贪吃蛇 · Deep Sea Snake",
+      "type": "个人项目",
+      "role": "独立开发",
+      "visual": "snake",
+      "summary": "基于 Canvas 的海洋主题贪吃蛇小游戏，包含蛇的移动、食物生成、碰撞检测、计分、等级加速、最高分记录与触屏操作。",
+      "tags": [
+        "Canvas",
+        "游戏循环",
+        "JavaScript",
+        "移动端"
+      ],
+      "responsibilities": [
+        "使用 Canvas 实现深海场景、蛇身、发光能量和粒子气泡绘制",
+        "基于 requestAnimationFrame 实现游戏循环、速度递增、碰撞检测与计分",
+        "支持键盘、方向键、触屏滑动和屏幕方向键操作",
+        "使用 localStorage 保存最高分与音效设置，并适配移动端"
+      ],
+      "link": "https://hahe07.github.io/ocean-snake/",
+      "repo": "https://github.com/hahe07/ocean-snake",
       "note": ""
     }
   ],
@@ -157,9 +206,13 @@ window.PROFILE = {
     {
       "name": "智能体开发",
       "level": 65
+    },
+    {
+      "name": "Canvas 游戏开发",
+      "level": 62
     }
   ],
-  "selfEvaluation": "数据科学与大数据技术专业大二学生，正在向软件开发与智能体（Agent）方向积累。具备 Java、Python 编程基础，学习过数据结构、数据库与 Web 前端开发，参与过“瀚海智咨”动物疾病防治平台的智能体开发与项目收尾工作，习惯把课堂知识落到可运行的代码和页面中。现为校青协志愿者，重视沟通与团队协作。曾获“海豚杯”数据分析大赛省级三等奖、中国国际大学生创新创业大赛校级铜奖。希望继续在开发与智能体方向深耕，让技术既严谨，也有温度。",
+  "selfEvaluation": "数据科学与大数据技术专业大二学生，正在向软件开发与智能体（Agent）方向积累。具备 Java、Python 编程基础，学习过数据结构、数据库与 Web 前端开发，参与过“瀚海智咨”动物疾病防治平台的智能体开发与项目收尾工作，并独立完成 Agent Workbench 智能体工作台和深海贪吃蛇两个项目。习惯把课堂知识落到可运行的代码和页面中。现为校青协志愿者，重视沟通与团队协作。曾获“海豚杯”数据分析大赛省级三等奖、中国国际大学生创新创业大赛校级铜奖。希望继续在开发与智能体方向深耕，让技术既严谨，也有温度。",
   "github": "https://github.com/hahe07",
   "siteUrl": "https://hahe07.github.io/resume/"
 };
