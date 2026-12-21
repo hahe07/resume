@@ -1679,6 +1679,243 @@ button {
   transform: translateX(4px);
 }
 
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 26px;
+}
+
+.project-links .link-btn {
+  margin-top: 0;
+  align-self: auto;
+}
+
+.link-btn--accent {
+  color: var(--teal-600);
+}
+
+/* ---------- 项目示意图：Agent Workbench ---------- */
+.agent-mock {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 330px;
+  padding: 16px;
+  border: 1px solid rgba(114, 214, 203, 0.2);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 88% 4%, rgba(56, 189, 248, 0.16), transparent 34%),
+    rgba(4, 16, 28, 0.92);
+  color: #e8f2ff;
+  box-shadow: 0 26px 60px rgba(2, 18, 28, 0.38);
+  transform: rotate(1.5deg);
+  transition: transform 0.4s var(--ease-out);
+}
+
+.project-card:hover .agent-mock {
+  transform: rotate(0deg) translateY(-4px);
+}
+
+.agent-mock__bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 13px;
+}
+
+.agent-mock__bar span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(114, 214, 203, 0.35);
+}
+
+.agent-mock__bar b {
+  margin-left: 4px;
+  color: rgba(232, 242, 255, 0.55);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.agent-mock__user {
+  width: fit-content;
+  max-width: 88%;
+  margin-left: auto;
+  padding: 7px 10px;
+  border: 1px solid rgba(94, 234, 212, 0.18);
+  border-radius: 10px 10px 3px 10px;
+  background: rgba(14, 116, 144, 0.4);
+  color: #dffefe;
+  font-size: 0.58rem;
+  line-height: 1.5;
+}
+
+.agent-mock__step {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 8px 9px;
+  border: 1px solid rgba(148, 197, 255, 0.1);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.agent-mock__step > span {
+  flex: 0 0 auto;
+  color: var(--aqua-400);
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  line-height: 1.8;
+}
+
+.agent-mock__step small,
+.agent-mock__answer small {
+  display: block;
+  color: rgba(232, 242, 255, 0.4);
+  font-family: var(--font-mono);
+  font-size: 0.46rem;
+  letter-spacing: 0.08em;
+}
+
+.agent-mock__step p {
+  margin-top: 2px;
+  color: rgba(232, 242, 255, 0.78);
+  font-size: 0.58rem;
+  line-height: 1.5;
+}
+
+.agent-mock__answer {
+  margin-top: 8px;
+  padding: 8px 9px;
+  border-radius: 9px;
+  background: rgba(94, 234, 212, 0.08);
+  color: rgba(232, 242, 255, 0.86);
+  font-size: 0.58rem;
+  line-height: 1.5;
+}
+
+.agent-mock__answer small {
+  margin-bottom: 2px;
+}
+
+.agent-mock__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 9px;
+}
+
+.agent-mock__tags span {
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: rgba(114, 214, 203, 0.08);
+  color: var(--aqua-400);
+  font-family: var(--font-mono);
+  font-size: 0.46rem;
+}
+
+/* ---------- 项目示意图：深海贪吃蛇 ---------- */
+.snake-mock {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 330px;
+  padding: 14px;
+  border: 1px solid rgba(114, 214, 203, 0.18);
+  border-radius: 18px;
+  background: rgba(2, 12, 20, 0.92);
+  color: #dff8f5;
+  box-shadow: 0 26px 60px rgba(2, 18, 28, 0.38);
+  transform: rotate(-1.5deg);
+  transition: transform 0.4s var(--ease-out);
+}
+
+.project-card:hover .snake-mock {
+  transform: rotate(0deg) translateY(-4px);
+}
+
+.snake-mock__hud {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 9px;
+  color: rgba(232, 242, 255, 0.45);
+  font-family: var(--font-mono);
+  font-size: 0.48rem;
+  letter-spacing: 0.08em;
+}
+
+.snake-mock__hud b {
+  color: var(--gold);
+  font-size: 0.7rem;
+}
+
+.snake-mock__board {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid rgba(114, 214, 203, 0.12);
+  border-radius: 12px;
+  background-color: #031827;
+  background-image:
+    linear-gradient(rgba(114, 214, 203, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(114, 214, 203, 0.06) 1px, transparent 1px),
+    radial-gradient(circle at 50% 35%, rgba(45, 212, 191, 0.1), transparent 55%);
+  background-size: calc(100% / 10) calc(100% / 10), calc(100% / 10) calc(100% / 10), 100% 100%;
+}
+
+.snake-mock__seg,
+.snake-mock__food,
+.snake-mock__bubble {
+  position: absolute;
+  left: calc(var(--x) * 10%);
+  top: calc(var(--y) * 10%);
+}
+
+.snake-mock__seg {
+  width: 10%;
+  height: 10%;
+  border: 2px solid #031827;
+  border-radius: 4px;
+  background: rgba(45, 212, 191, 0.75);
+}
+
+.snake-mock__seg--head {
+  background: #c7f9f3;
+  box-shadow: 0 0 14px rgba(114, 214, 203, 0.6);
+}
+
+.snake-mock__food {
+  width: 8%;
+  height: 8%;
+  transform: translate(12%, 12%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff7d6, #fbbf24 50%, #fb923c);
+  box-shadow: 0 0 14px rgba(251, 191, 36, 0.75);
+}
+
+.snake-mock__bubble {
+  width: 6px;
+  height: 6px;
+  transform: translate(50%, 50%);
+  border: 1px solid rgba(114, 214, 203, 0.35);
+  border-radius: 50%;
+}
+
+.snake-mock__footer {
+  margin-top: 9px;
+  color: rgba(232, 242, 255, 0.38);
+  font-family: var(--font-mono);
+  font-size: 0.48rem;
+  letter-spacing: 0.18em;
+  text-align: center;
+}
+
 .campus-card {
   display: flex;
   align-items: flex-start;
@@ -2327,6 +2564,19 @@ a.contact-card__value:hover {
   height: 7px;
   border-radius: 50%;
   background: var(--aqua-400);
+}
+
+.modal__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.modal__links .btn {
+  min-height: 40px;
+  padding: 8px 14px;
+  font-size: 0.8rem;
 }
 
 .modal__note {
